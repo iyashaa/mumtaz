@@ -21,8 +21,35 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
-DATA_DIR = PROJECT_DIR / "Data"
+DATA_FILES = (
+    "absensi_gabungan.csv",
+    "absensi_clean.csv",
+    "fs_makasih.csv",
+    "fs_pertumbuhan_murid_bulanan.csv",
+)
+DATA_FOLDER_NAMES = ("Data", "Data - Copy", "data")
+
+
+def resolve_project_data() -> tuple[Path, Path]:
+    app_dir = Path(__file__).resolve().parent
+    ancestor_dirs = [app_dir, *app_dir.parents]
+    folder_candidates = [
+        directory / folder_name
+        for directory in ancestor_dirs
+        for folder_name in DATA_FOLDER_NAMES
+        if (directory / folder_name).is_dir()
+    ]
+    for candidate in folder_candidates:
+        if all((candidate / filename).is_file() for filename in DATA_FILES):
+            return candidate.parent, candidate
+    if folder_candidates:
+        # Keep a partial folder as the diagnostic target so missing files are named accurately.
+        return folder_candidates[0].parent, folder_candidates[0]
+    project_dir = app_dir.parent if app_dir.name.casefold() == "dashboard" else app_dir
+    return project_dir, project_dir / "Data"
+
+
+PROJECT_DIR, DATA_DIR = resolve_project_data()
 RAW_PATH = DATA_DIR / "absensi_gabungan.csv"
 CLEAN_PATH = DATA_DIR / "absensi_clean.csv"
 FS_PATH = DATA_DIR / "fs_makasih.csv"
