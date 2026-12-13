@@ -228,47 +228,170 @@ def add_style() -> None:
     st.markdown(
         """
         <style>
+        /* Gunakan variabel tema Streamlit supaya seluruh halaman ikut light/dark mode. */
         [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-            background: var(--background-color, #f7f9fc); color: var(--text-color, #243447);
+            background: var(--st-background-color);
+            color: var(--st-text-color);
         }
-        [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p,
-        [data-testid="stMarkdownContainer"] li, [data-testid="stMarkdownContainer"] label,
-        [data-testid="stText"], [data-testid="stCaptionContainer"] { color: var(--text-color, #243447); }
-        .block-container { padding-top: 3.25rem; padding-bottom: 3rem; max-width: 1480px; }
-        .hero-title { display:block; max-width:100%; padding-top:.18em; font-size:clamp(1.45rem,2.8vw,2.45rem); font-weight:850; line-height:1.28; color:var(--text-color,#142d4e); letter-spacing:-.025em; overflow-wrap:anywhere; }
-        .hero-subtitle { color:var(--text-color,#60738a); opacity:.82; font-size:1rem; margin:.5rem 0 1.5rem; }
-        .section-title { font-size:1.28rem; font-weight:820; margin:2rem 0 .45rem; padding-left:.7rem; border-left:5px solid #009E73; color:var(--text-color,#193451); }
-        .section-subtitle { color:var(--text-color,#66788c); opacity:.82; font-size:.9rem; margin-bottom:.8rem; }
-        .note,.success-note { background:var(--secondary-background-color,#eef3f7); border-left:4px solid #0072B2; border-radius:10px; padding:.95rem 1rem; color:var(--text-color,#243447); line-height:1.6; font-size:.92rem; margin:.55rem 0 1.1rem; }
-        .success-note { border-left-color:#009E73; }
-        [data-testid="stSidebar"] { background:linear-gradient(165deg,#142d4e 0%,#173f5f 58%,#245d69 100%); }
+        [data-testid="stMarkdownContainer"],
+        [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li,
+        [data-testid="stMarkdownContainer"] label,
+        [data-testid="stText"],
+        [data-testid="stCaptionContainer"] {
+            color: var(--st-text-color);
+        }
+        .block-container {
+            padding-top: 3.25rem;
+            padding-bottom: 3rem;
+            max-width: 1480px;
+        }
+        .hero-title {
+            display: block;
+            max-width: 100%;
+            padding-top: .18em;
+            font-size: clamp(1.45rem, 2.8vw, 2.45rem);
+            font-weight: 850;
+            line-height: 1.28;
+            color: var(--st-text-color);
+            letter-spacing: -.025em;
+            overflow-wrap: anywhere;
+        }
+        .hero-subtitle {
+            color: var(--st-text-color);
+            opacity: .82;
+            font-size: 1rem;
+            margin: .5rem 0 1.5rem;
+        }
+        .section-title {
+            font-size: 1.28rem;
+            font-weight: 820;
+            margin: 2rem 0 .45rem;
+            padding-left: .7rem;
+            border-left: 5px solid var(--st-primary-color);
+            color: var(--st-text-color);
+        }
+        .section-subtitle {
+            color: var(--st-text-color);
+            opacity: .82;
+            font-size: .9rem;
+            margin-bottom: .8rem;
+        }
+        .note, .success-note {
+            background: var(--st-secondary-background-color);
+            border-left: 4px solid var(--st-primary-color);
+            border-radius: 10px;
+            padding: .95rem 1rem;
+            color: var(--st-text-color);
+            line-height: 1.6;
+            font-size: .92rem;
+            margin: .55rem 0 1.1rem;
+        }
+        .success-note { border-left-color: var(--st-green-color); }
+
+        /* Sidebar dan expander memakai warna tema standar, tanpa gradient paksa. */
+        [data-testid="stSidebar"] {
+            background: var(--st-background-color);
+            color: var(--st-text-color);
+        }
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
         [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
         [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] label,
         [data-testid="stSidebar"] [data-testid="stCaptionContainer"],
-        [data-testid="stSidebar"] [data-testid="stText"] { color:#F5F8FA !important; }
+        [data-testid="stSidebar"] [data-testid="stText"] {
+            color: var(--st-text-color);
+        }
         [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
-            background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.42);
+            background: var(--st-secondary-background-color);
+            border-color: var(--st-border-color);
         }
-        [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] * { color:#F5F8FA !important; }
-        [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {
-            background:#fff; color:#173451 !important; border-color:#fff;
+        [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] * {
+            color: var(--st-text-color);
         }
-        [data-testid="stMetric"] { min-height:112px; background:var(--secondary-background-color,#f1f4f8) !important; border:1px solid var(--border-color,rgba(23,53,82,.18)); border-radius:16px; padding:1rem 1.05rem; box-shadow:0 8px 20px rgba(10,25,40,.10); }
-        [data-testid="stMetricLabel"],[data-testid="stMetricLabel"] p { color:var(--text-color,#53697d) !important; opacity:.9; font-weight:680; }
-        [data-testid="stMetricValue"],[data-testid="stMetricValue"] div { color:var(--text-color,#153451) !important; font-weight:820; overflow-wrap:anywhere; }
-        [data-testid="stPlotlyChart"] { border:1px solid var(--border-color,rgba(41,73,103,.16)); border-radius:16px; padding:.5rem; box-shadow:0 6px 16px rgba(10,25,40,.08); }
-        .sidebar-brand { font-size:1.35rem; font-weight:850; color:#fff; letter-spacing:.04em; line-height:1.15; }
-        .sidebar-kicker { display:inline-block; color:#8ee0d2; text-transform:uppercase; letter-spacing:.13em; font-size:.68rem; font-weight:800; margin-bottom:.45rem; }
-        .sidebar-copy { color:#F5F8FA; font-size:.88rem; line-height:1.55; margin-top:.8rem; }
-        .sidebar-chip { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.24); color:#fff; padding:.35rem .65rem; border-radius:999px; font-size:.75rem; margin:.65rem .25rem 0 0; }
-        [data-testid="stVerticalBlockBorderWrapper"] { background:var(--secondary-background-color,rgba(255,255,255,.68)); border-color:var(--border-color,rgba(41,73,103,.18)); border-radius:16px; padding:.35rem .85rem .1rem; box-shadow:0 6px 18px rgba(10,25,40,.06); }
-        .period-pill { color:var(--text-color,#173f5f); background:var(--secondary-background-color,#e1f2f0); border:1px solid var(--border-color,#c7e7e2); border-radius:12px; padding:.65rem .8rem; margin-top:1.75rem; font-weight:700; }
-        div[data-testid="stSelectbox"] label,div[data-testid="stFileUploader"] label { color:var(--text-color,#314e68) !important; font-weight:700; }
+        [data-testid="stMetric"] {
+            min-height: 112px;
+            background: var(--st-secondary-background-color) !important;
+            border: 1px solid var(--st-border-color);
+            border-radius: 16px;
+            padding: 1rem 1.05rem;
+            box-shadow: 0 8px 20px rgba(10,25,40,.10);
+        }
+        [data-testid="stMetricLabel"],
+        [data-testid="stMetricLabel"] p {
+            color: var(--st-text-color) !important;
+            opacity: .9;
+            font-weight: 680;
+        }
+        [data-testid="stMetricValue"],
+        [data-testid="stMetricValue"] div {
+            color: var(--st-text-color) !important;
+            font-weight: 820;
+            overflow-wrap: anywhere;
+        }
+        [data-testid="stPlotlyChart"] {
+            background: var(--st-secondary-background-color);
+            border: 1px solid var(--st-border-color);
+            border-radius: 16px;
+            padding: .5rem;
+            box-shadow: 0 6px 16px rgba(10,25,40,.08);
+        }
+        .sidebar-brand {
+            font-size: 1.35rem;
+            font-weight: 850;
+            color: var(--st-text-color);
+            letter-spacing: .04em;
+            line-height: 1.15;
+        }
+        .sidebar-kicker {
+            display: inline-block;
+            color: var(--st-primary-color);
+            text-transform: uppercase;
+            letter-spacing: .13em;
+            font-size: .68rem;
+            font-weight: 800;
+            margin-bottom: .45rem;
+        }
+        .sidebar-copy {
+            color: var(--st-text-color);
+            font-size: .88rem;
+            line-height: 1.55;
+            margin-top: .8rem;
+        }
+        .sidebar-chip {
+            display: inline-block;
+            background: var(--st-secondary-background-color);
+            border: 1px solid var(--st-border-color);
+            color: var(--st-text-color);
+            padding: .35rem .65rem;
+            border-radius: 999px;
+            font-size: .75rem;
+            margin: .65rem .25rem 0 0;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"] {
+            background: var(--st-secondary-background-color);
+            border: 1px solid var(--st-border-color);
+            border-radius: 16px;
+            padding: .35rem .85rem .1rem;
+            box-shadow: 0 6px 18px rgba(10,25,40,.06);
+        }
+        .period-pill {
+            color: var(--st-text-color);
+            background: var(--st-secondary-background-color);
+            border: 1px solid var(--st-border-color);
+            border-radius: 12px;
+            padding: .65rem .8rem;
+            margin-top: 1.75rem;
+            font-weight: 700;
+        }
+        div[data-testid="stSelectbox"] label,
+        div[data-testid="stFileUploader"] label {
+            color: var(--st-text-color) !important;
+            font-weight: 700;
+        }
         </style>
         """,
         unsafe_allow_html=True,
     )
-
 
 SOURCE_CLOCK_RE = r"(?:\d{3,4}|\d{1,2}\s*[:.,]\s*\d{2}|\d{1,2}\s+\d{2})"
 SOURCE_RANGE_RE = re.compile(rf"^\s*({SOURCE_CLOCK_RE})\s*(?:-|\u2013|\u2014|s/d|sd|sampai|')\s*({SOURCE_CLOCK_RE})\s*[\"'.,;/ ]*\s*$", re.I)
