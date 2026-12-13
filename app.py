@@ -143,30 +143,32 @@ def parse_subject_names(value: object) -> list[str]:
     return [str(parsed).strip()] if str(parsed).strip() else []
 
 
-def is_dark_theme() -> bool:
-    try:
-        return getattr(st.context.theme, "type", "light") == "dark"
-    except Exception:
-        return str(st.get_option("theme.base") or "light").casefold() == "dark"
-
-
 def apply_plot_theme(fig: go.Figure) -> go.Figure:
-    if is_dark_theme():
-        paper, plot, text, grid = "#111820", "#17212b", "#F2F5F7", "#3B4A58"
-        template = "plotly_dark"
-    else:
-        paper, plot, text, grid = "#F7F9FC", "#FFFFFF", "#243447", "#D9E1EA"
-        template = "plotly_white"
+    """Clear fixed theme colors so Streamlit can apply the active chart theme."""
     fig.update_layout(
-        template=template, paper_bgcolor=paper, plot_bgcolor=plot,
-        font={"color": text}, legend={"bgcolor": "rgba(0,0,0,0)", "font": {"color": text}},
+        template=None,
+        paper_bgcolor=None,
+        plot_bgcolor=None,
+        font={"color": None},
+        legend={"bgcolor": "rgba(0,0,0,0)", "font": {"color": None}},
     )
-    fig.update_xaxes(color=text, tickfont={"color": text}, title_font={"color": text},
-                     gridcolor=grid, zerolinecolor=grid, linecolor=grid)
-    fig.update_yaxes(color=text, tickfont={"color": text}, title_font={"color": text},
-                     gridcolor=grid, zerolinecolor=grid, linecolor=grid)
+    fig.update_xaxes(
+        color=None,
+        tickfont={"color": None},
+        title_font={"color": None},
+        gridcolor=None,
+        zerolinecolor=None,
+        linecolor=None,
+    )
+    fig.update_yaxes(
+        color=None,
+        tickfont={"color": None},
+        title_font={"color": None},
+        gridcolor=None,
+        zerolinecolor=None,
+        linecolor=None,
+    )
     return fig
-
 
 def load_uploaded_tables(uploaded_files: list[object]) -> tuple[dict[str, pd.DataFrame], list[str], list[str]]:
     aliases = {
@@ -1064,9 +1066,8 @@ def page() -> None:
 
     with st.sidebar.expander("Unggah data terbaru", expanded=False):
         st.caption(
-            "Pilih CSV yang ingin diperbarui. Nama file: absensi_gabungan.csv, "
-            "absensi_clean.csv, fs_makasih.csv (atau fs_babi.csv), dan "
-            "fs_pertumbuhan_murid_bulanan.csv."
+            "Unggah CSV untuk memperbarui data absensi, data bersih, "
+            "ringkasan dashboard, atau pertumbuhan murid."
         )
         uploaded_files = st.file_uploader(
             "File CSV", type=["csv"], accept_multiple_files=True,
@@ -1267,7 +1268,7 @@ def page() -> None:
     pay_left, pay_right = st.columns([1.65, 1.2], gap="large")
     with pay_left:
         apply_plot_theme(fig_pay)
-        st.plotly_chart(fig_pay, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_pay, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
         observed_pay = monthly_pay.dropna(subset=["gross_pay_idr"])
         if not observed_pay.empty:
             peak_month = str(observed_pay["gross_pay_idr"].idxmax())
@@ -1316,7 +1317,7 @@ def page() -> None:
                 uniformtext={"minsize": 9, "mode": "hide"},
             )
             apply_plot_theme(fig_comp)
-            st.plotly_chart(fig_comp, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_comp, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
             leading_band = composition.iloc[0]
             show_insight(
                 f"Jenjang dengan identitas murid aktif terbanyak pada {selected_period_label} "
@@ -1346,7 +1347,7 @@ def page() -> None:
                 margin={"l": 5, "r": 20, "t": 5, "b": 5}, showlegend=False,
             )
             apply_plot_theme(fig_tutor)
-            st.plotly_chart(fig_tutor, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_tutor, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
             top_tutor = tutor_rank.iloc[-1]
             show_insight(
                 f"Tutor dengan sesi terbanyak pada {selected_period_label} adalah "
@@ -1376,7 +1377,7 @@ def page() -> None:
                 margin={"l": 5, "r": 20, "t": 5, "b": 5}, showlegend=False,
             )
             apply_plot_theme(fig_source)
-            st.plotly_chart(fig_source, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_source, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
             top_source = source_students.iloc[-1]
             show_insight(
                 f"Kanal dengan identitas murid terbanyak adalah {top_source['sumber_pendaftaran']} "
@@ -1408,7 +1409,7 @@ def page() -> None:
             yaxis={"title": "Murid aktif", "rangemode": "tozero"},
         )
         apply_plot_theme(fig_growth)
-        st.plotly_chart(fig_growth, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_growth, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
         observed_growth = growth_chart.dropna(subset=["jumlah_murid_aktif_bulanan"])
         if observed_growth.empty:
             show_insight("Belum ada data absensi untuk menyusun pertumbuhan murid bulanan.")
@@ -1452,7 +1453,7 @@ def page() -> None:
                 margin={"l": 5, "r": 20, "t": 5, "b": 5}, showlegend=False,
             )
             apply_plot_theme(fig_class)
-            st.plotly_chart(fig_class, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_class, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
             top_class = class_counts.iloc[-1]
             show_insight(
                 f"Kelas dengan identitas murid aktif terbanyak pada {selected_period_label} "
@@ -1485,7 +1486,7 @@ def page() -> None:
                 margin={"l": 5, "r": 20, "t": 5, "b": 5}, showlegend=False,
             )
             apply_plot_theme(fig_subject)
-            st.plotly_chart(fig_subject, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_subject, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
             top_subject = subject_counts.iloc[-1]
             show_insight(
                 f"Mata pelajaran dengan sesi terbanyak pada {selected_year} adalah "
@@ -1612,7 +1613,7 @@ def page() -> None:
             margin={"l": 10, "r": 10, "t": 25, "b": 10},
         )
         apply_plot_theme(fig_regression)
-        st.plotly_chart(fig_regression, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_regression, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
 
         selected_prediction = prediction_frame[challenger_name].astype(float)
         residuals = prediction_frame["Durasi aktual (menit)"].astype(float) - selected_prediction
@@ -1631,7 +1632,7 @@ def page() -> None:
             margin={"l": 10, "r": 10, "t": 10, "b": 10},
         )
         apply_plot_theme(fig_residual)
-        st.plotly_chart(fig_residual, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_residual, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
 
         available_importance_models = regression_result["feature_importance"]["Model"].drop_duplicates().tolist()
         if available_importance_models:
@@ -1656,7 +1657,7 @@ def page() -> None:
                 margin={"l": 10, "r": 15, "t": 10, "b": 10},
             )
             apply_plot_theme(fig_importance)
-            st.plotly_chart(fig_importance, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_importance, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
             st.caption(
                 "Permutation importance dihitung hanya pada validation. Nilai positif berarti pengacakan fitur "
                 "menaikkan MAE; nilai sekitar nol atau negatif menunjukkan kontribusi prediksi belum jelas."
@@ -1741,7 +1742,7 @@ def page() -> None:
             legend={"orientation": "h", "y": -0.22},
         )
         apply_plot_theme(fig_forecast)
-        st.plotly_chart(fig_forecast, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_forecast, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
 
         st.markdown("**Perbandingan metode pada bulan uji yang sama**")
         st.dataframe(score_table.round(2), use_container_width=True, hide_index=True)
@@ -1829,7 +1830,7 @@ def page() -> None:
             margin={"l": 10, "r": 10, "t": 10, "b": 10},
         )
         apply_plot_theme(fig_cluster)
-        st.plotly_chart(fig_cluster, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_cluster, use_container_width=True, theme="streamlit", config={"displayModeBar": False})
         cluster_summary = cluster_result["summary"].copy()
         for column in ["rata_sesi", "rata_jam", "rata_murid_aktif", "rata_bulan_aktif"]:
             cluster_summary[column] = cluster_summary[column].round(1)
